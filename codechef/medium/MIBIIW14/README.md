@@ -4,91 +4,90 @@
 
 ## Problem
 
-_Description not available._
+### Music Instrument Sounds
+- Imagine a music system where different instruments either produce sound or need to be tuned. Some instruments, like guitars, can produce sound when played, while others, like violins, require tuning before playing.
+- You are asked to implement a system that uses an abstract class and an interface to model these behaviors. This exercise helps demonstrate the core differences between abstract classes (which can have constructors and abstract methods) and interfaces (which define capabilities to be implemented by other classes).
+
+ **Task** 
+
+- Define an abstract class Instrument: It should have a field name. Use a constructor to initialize the name of the instrument. Declare an abstract method playSound().
+- Define an interface Tunable: It should declare a method tune().
+- In the main() method: Call playSound() on the guitar and tune() on the violin.
+
+ **Expected Output:** 
+
+```
+Strum
+Tuning the violin by adjusting its strings
+
+```
 
 ## Solution
 
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T18:11:09.869Z  
+**Submitted:** 2026-12-14T18:14:31.318Z  
 
 ```java
-import java.util.ArrayList;
-import java.util.List;
+// Define an abstract class 'Instrument' with a constructor to initialize the name of the instrument 
+// and an abstract method 'playSound'
+abstract class Instrument {
+    // Define a field to hold the name of the instrument
+    protected String name;
+    // Define a constructor to initialize the name of the instrument
+public Instrument(String name) {
+        this.name = name;
+    }
+    // Define an abstract method to play the sound of the instrument
+    public abstract void playSound();
+}
 
-class Codechef {
-    public static final int ARRAY_SIZE = 9;
-    public static final int NUM_SEGMENTS = 3;
-    
-    // Object for synchronization
-    private static final Object lock = new Object();
+// Define an interface 'Tunable' with a method 'tune'
+interface Tunable {
+    void tune();
+}
 
-    // Function to calculate the sum of a segment
-    static void calculateSegmentSum(List<Integer> array, int segmentId, int[] segmentSum) {
-        
-        // Your code goes here
-      int segmentSize = ARRAY_SIZE / NUM_SEGMENTS;
-      int start = segmentId * segmentSize;
-      int end = start + segmentSize;
-      int sum = 0;
-
-      for (int i = start; i < end; i++) {
-        sum += array.get(i);
+// Concrete class representing a Guitar
+class Guitar extends Instrument {
+    public Guitar(String name) {
+        super(name);
     }
 
-    synchronized (lock) {
-        segmentSum[segmentId] = sum;
-    }
-        
-    }
-
-    public static void main(String[] args) {
-        List<Integer> array = new ArrayList<>();
-        for (int i = 1; i <= 9 ; ++i) {
-            array.add(i);
-        }
-
-        // Threads list stores all the threads
-        List<Thread> threads = new ArrayList<>();
-
-        // SegmentSums array stores the sum of each segment
-        int[] segmentSums = new int[NUM_SEGMENTS];
-
-        // Create threads to calculate segment sums
-        for (int i = 0; i < NUM_SEGMENTS; ++i) {
-            final int segmentId = i;
-            threads.add(new Thread(() -> calculateSegmentSum(array, segmentId, segmentSums)));
-        }
-
-        // Start all threads
-        for (Thread thread : threads) {
-            thread.start();
-        }
-
-        // Wait for all threads to finish
-        for (Thread thread : threads) {
-            try {
-                thread.join();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
-
-        // Calculate the total sum by combining segment sums
-        int totalSum = 0;
-        for (int segmentSum : segmentSums) {
-            totalSum += segmentSum;
-        }
-
-        // Display individual segment sums and the total sum
-        for (int i = 0; i < NUM_SEGMENTS; ++i) {
-            System.out.println("Segment " + i + " Sum: " + segmentSums[i]);
-        }
-        System.out.println("Total Sum: " + totalSum);
+    @Override
+    public void playSound() {
+        System.out.println("Strum");
     }
 }
 
+// Concrete class representing a Violin
+class Violin implements Tunable {
+    private String name;
+
+    public Violin(String name) {
+        this.name = name;
+    }
+
+    // Implement the tune method
+    @Override
+    public void tune() {
+        System.out.println("Tuning the violin by adjusting its strings");
+    }
+}
+
+class Codechef {
+
+    public static void main(String[] args) {
+        Guitar guitar = new Guitar("My Guitar");
+        Violin violin = new Violin("My Violin");
+
+        // Call the playSound method on the guitar
+        guitar.playSound();
+
+        // Call the tune method on the violin
+        violin.tune();
+    }
+}
 ```
 
 ---
