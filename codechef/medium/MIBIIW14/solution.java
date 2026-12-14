@@ -1,74 +1,58 @@
-import java.util.ArrayList;
-import java.util.List;
+// Define an abstract class 'Instrument' with a constructor to initialize the name of the instrument 
+// and an abstract method 'playSound'
+abstract class Instrument {
+    // Define a field to hold the name of the instrument
+    protected String name;
+    // Define a constructor to initialize the name of the instrument
+public Instrument(String name) {
+        this.name = name;
+    }
+    // Define an abstract method to play the sound of the instrument
+    public abstract void playSound();
+}
+
+// Define an interface 'Tunable' with a method 'tune'
+interface Tunable {
+    void tune();
+}
+
+// Concrete class representing a Guitar
+class Guitar extends Instrument {
+    public Guitar(String name) {
+        super(name);
+    }
+
+    @Override
+    public void playSound() {
+        System.out.println("Strum");
+    }
+}
+
+// Concrete class representing a Violin
+class Violin implements Tunable {
+    private String name;
+
+    public Violin(String name) {
+        this.name = name;
+    }
+
+    // Implement the tune method
+    @Override
+    public void tune() {
+        System.out.println("Tuning the violin by adjusting its strings");
+    }
+}
 
 class Codechef {
-    public static final int ARRAY_SIZE = 9;
-    public static final int NUM_SEGMENTS = 3;
-    
-    // Object for synchronization
-    private static final Object lock = new Object();
-
-    // Function to calculate the sum of a segment
-    static void calculateSegmentSum(List<Integer> array, int segmentId, int[] segmentSum) {
-        
-        // Your code goes here
-      int segmentSize = ARRAY_SIZE / NUM_SEGMENTS;
-      int start = segmentId * segmentSize;
-      int end = start + segmentSize;
-      int sum = 0;
-
-      for (int i = start; i < end; i++) {
-        sum += array.get(i);
-    }
-
-    synchronized (lock) {
-        segmentSum[segmentId] = sum;
-    }
-        
-    }
 
     public static void main(String[] args) {
-        List<Integer> array = new ArrayList<>();
-        for (int i = 1; i <= 9 ; ++i) {
-            array.add(i);
-        }
+        Guitar guitar = new Guitar("My Guitar");
+        Violin violin = new Violin("My Violin");
 
-        // Threads list stores all the threads
-        List<Thread> threads = new ArrayList<>();
+        // Call the playSound method on the guitar
+        guitar.playSound();
 
-        // SegmentSums array stores the sum of each segment
-        int[] segmentSums = new int[NUM_SEGMENTS];
-
-        // Create threads to calculate segment sums
-        for (int i = 0; i < NUM_SEGMENTS; ++i) {
-            final int segmentId = i;
-            threads.add(new Thread(() -> calculateSegmentSum(array, segmentId, segmentSums)));
-        }
-
-        // Start all threads
-        for (Thread thread : threads) {
-            thread.start();
-        }
-
-        // Wait for all threads to finish
-        for (Thread thread : threads) {
-            try {
-                thread.join();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
-
-        // Calculate the total sum by combining segment sums
-        int totalSum = 0;
-        for (int segmentSum : segmentSums) {
-            totalSum += segmentSum;
-        }
-
-        // Display individual segment sums and the total sum
-        for (int i = 0; i < NUM_SEGMENTS; ++i) {
-            System.out.println("Segment " + i + " Sum: " + segmentSums[i]);
-        }
-        System.out.println("Total Sum: " + totalSum);
+        // Call the tune method on the violin
+        violin.tune();
     }
 }
