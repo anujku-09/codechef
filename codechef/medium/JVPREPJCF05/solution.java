@@ -4,40 +4,25 @@ import java.io.*;
 
 class Codechef
 {
-  static class Superhero {
-        String name;
-        int powerLevel;
-        String city;
-
-        Superhero(String name, int powerLevel, String city) {
-            this.name = name;
-            this.powerLevel = powerLevel;
-            this.city = city;
-        }
-    }
-	public static void main (String[] args) throws java.lang.Exception
-	{
-		Scanner sc = new Scanner(System.in);
+    public static void main (String[] args) throws java.lang.Exception
+    {
+        Scanner sc = new Scanner(System.in);
         if (!sc.hasNextInt()) return;
 
         int n = sc.nextInt();
-        List<Superhero> squad = new ArrayList<>();
+        Map<String, Integer> scores = new HashMap<>();
 
         for (int i = 0; i < n; i++) {
-            String name = sc.next();
-            int powerLevel = sc.nextInt();
-            String city = sc.next();
-            squad.add(new Superhero(name, powerLevel, city));
+            String username = sc.next();
+            int score = sc.nextInt();
+            scores.put(username, score);
         }
 
-        squad.sort(
-            Comparator.comparingInt((Superhero s) -> s.powerLevel)
-                      .reversed()
-                      .thenComparing(s -> s.name)
-        );
+        var entries = new ArrayList<>(scores.entrySet());
+        entries.sort(Map.Entry.comparingByValue(Comparator.reverseOrder()));
 
-        for (Superhero s : squad) {
-            System.out.println(s.name + " (" + s.powerLevel + ") - " + s.city);
+        for (Map.Entry<String, Integer> entry : entries) {
+            System.out.println(entry.getKey() + ": " + entry.getValue());
         }
     }
 }
