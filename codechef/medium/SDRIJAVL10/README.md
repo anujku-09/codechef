@@ -4,45 +4,55 @@
 
 ## Problem
 
-### Create and Run a Thread
+### Type-Safe Data Handling using Generics
 
-Write a Java program to create a thread by extending the Thread class.
+Develop a Java application that demonstrates type-safe data handling using generics.
 
-- Create a class named MyThread.
-- Override the run() method.
-- Print Thread is running inside the run() method.
-- Create an object of MyThread and start the thread using the start() method.
-### Input Format
+Implement a generic class `Repository<T>` that stores objects of any type and provides methods to add an item, retrieve an item by index and return the number of items stored; use it with two different type arguments, such as `Repository<String>` and `Repository<Integer>`.
 
-No input is required.
+Implement a generic method `findMaximum()` with a bounded type parameter `<T extends Comparable<T>>` that returns the largest element of an array.
 
-### Output Format
+Finally, create a raw `Repository`, insert objects of two different types into it, record the compiler warning produced and demonstrate the `ClassCastException` that results at run time.
 
-The output should be in the following format:
-
-- Thread is running
-### Constraints
-- The output message is fixed.
-### Sample 1:
-Input
-Output
+## Sample Execution
 
 ```
- 
-```
+Enter number of names: 2
+Enter name: Alice
+Enter name: Bob
+Names: [Alice, Bob]
+Number of names: 2
+Enter index to retrieve a name: 1
+Name: Bob
 
-```
-Thread is running
+Enter number of integers: 3
+Enter integer: 10
+Enter integer: 45
+Enter integer: 20
+Integers: [10, 45, 20]
+Number of integers: 3
+Maximum value: 45
+
+--- Raw Repository ---
+Enter a string: Hello
+Enter an integer: 100
+Raw repository size: 2
+ClassCastException: Integer cannot be converted to String.
+
+--- TYPE-SAFETY CHECK ---
+Stored value: Java
+A String repository accepts String values only.
+
 ```
 
 ## Solution
 
-**Language:** Java  
+**Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T18:48:48.225Z  
+**Submitted:** 2026-12-14T18:54:08.816Z  
 
-```java
+```cpp
 import java.util.*;
 import java.lang.*;
 import java.io.*;
