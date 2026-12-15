@@ -1,0 +1,37 @@
+// struct Node {
+//     int val;
+//     Node* next;
+//     Node(int v) : val(v), next(nullptr) {}
+// };
+
+int detectCycle(Node* head) {
+    if (!head || !head->next) {
+        return -1;
+    }
+
+    Node* slow = head;
+    Node* fast = head;
+
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+
+        if (slow == fast) {
+            slow = head;
+            while (slow != fast) {
+                slow = slow->next;
+                fast = fast->next;
+            }
+
+            int idx = 0;
+            Node* curr = head;
+            while (curr != slow) {
+                curr = curr->next;
+                idx++;
+            }
+            return idx;
+        }
+    }
+
+    return -1;
+}
