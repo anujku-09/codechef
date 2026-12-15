@@ -1,41 +1,31 @@
-#include <bits/stdc++.h>
-using namespace std;
+/*
+struct Node {
+    int data;
+    Node* next;
+    Node(int val) {
+        data = val;
+        next = NULL;
+    }
+};
+*/
 
-void solve() {
-    int n;
-    cin >> n;
-    vector<long long> a(n);
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
+Node* deleteMiddle(Node* head) {
+    if (!head || !head->next) {
+        delete head;
+        return nullptr;
     }
 
-    stack<int> st;
-    long long maxArea = 0;
+    Node* slow = head;
+    Node* fast = head->next->next;
 
-    for (int i = 0; i <= n; i++) {
-        long long currHeight = (i == n) ? 0 : a[i];
-
-        while (!st.empty() && currHeight < a[st.top()]) {
-            long long height = a[st.top()];
-            st.pop();
-            long long width = st.empty() ? i : (i - st.top() - 1);
-            maxArea = max(maxArea, height * width);
-        }
-
-        st.push(i);
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
     }
 
-    cout << maxArea << "\n";
-}
+    Node* mid = slow->next;
+    slow->next = mid->next;
+    delete mid;
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t;
-    cin >> t;
-    while (t--) {
-        solve();
-    }
-    return 0;
+    return head;
 }
