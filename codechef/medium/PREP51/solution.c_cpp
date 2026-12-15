@@ -1,51 +1,66 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-string shortestSubstring(const string& S, const string& T){
-    unordered_map<char, int> targetCnt, windowCnt;
-    for(char c : T){
-        targetCnt[c]++;
+void solve() {
+    int n, m;
+    cin >> n >> m;
+    string s, t;
+    cin >> s >> t;
+
+    if (m > n) {
+        cout << -1 << "\n";
+        return;
     }
-    int lft = 0, rgt = 0, cnt = 0;
-    int minLen = INT_MAX, st = 0;
-    
-    while(rgt < S.length()){
-        if(targetCnt[S[rgt]] > 0){
-            windowCnt[S[rgt]]++;
-            if(windowCnt[S[rgt]] <= targetCnt[S[rgt]]){
-                cnt++;
-            }
-        }
-        while(cnt == T.length()){
-            if(rgt - lft + 1 < minLen) {
-                minLen = rgt - lft + 1;
-                st = lft;
-            }
-            if(targetCnt[S[lft]] > 0){
-                windowCnt[S[lft]]--;
-                if(windowCnt[S[lft]] < targetCnt[S[lft]]){
-                    cnt--;
-                }
-            }
-            lft++;
-        }
-        rgt++;
+
+    int need[26] = {0};
+    int required = 0;
+    for (char c : t) {
+        int idx = c - 'a';
+        if (need[idx] == 0) required++;
+        need[idx]++;
     }
-    return minLen == INT_MAX ? "-1" : S.substr(st, minLen);
+
+    int window[26] = {0};
+    int have = 0;
+    int minLen = INT_MAX;
+    int bestStart = -1;
+
+    int left = 0;
+    for (int right = 0; right < n; right++) {
+        int rIdx = s[right] - 'a';
+        window[rIdx]++;
+
+        if (need[rIdx] > 0 && window[rIdx] == need[rIdx]) {
+            have++;
+        }
+
+        while (have == required) {
+            if (right - left + 1 < minLen) {
+                minLen = right - left + 1;
+                bestStart = left;
+            }
+
+            int lIdx = s[left] - 'a';
+            window[lIdx]--;
+            if (need[lIdx] > 0 && window[lIdx] < need[lIdx]) {
+                have--;
+            }
+            left++;
+        }
+    }
+
+    if (bestStart == -1) {
+        cout << -1 << "\n";
+    } else {
+        cout << s.substr(bestStart, minLen) << "\n";
+    }
 }
 
 int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    int T;
-    cin >> T;
-    while(T--){
-        int N, M;
-        cin >> N >> M;
-        string S, T;
-        cin >> S >> T;
-        
-        cout << shortestSubstring(S, T) << "\n";
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
     }
     return 0;
 }
