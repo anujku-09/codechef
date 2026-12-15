@@ -1,0 +1,45 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+void solve() {
+    int n, x;
+    cin >> n >> x;
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    deque<int> dq;
+    vector<int> ans;
+    ans.reserve(n - x + 1);
+
+    for (int i = 0; i < n; i++) {
+        if (!dq.empty() && dq.front() <= i - x) {
+            dq.pop_front();
+        }
+
+        while (!dq.empty() && a[dq.back()] <= a[i]) {
+            dq.pop_back();
+        }
+
+        dq.push_back(i);
+
+        if (i >= x - 1) {
+            ans.push_back(a[dq.front()]);
+        }
+    }
+
+    for (int i = 0; i < ans.size(); i++) {
+        cout << ans[i] << (i + 1 == ans.size() ? "" : " ");
+    }
+    cout << "\n";
+}
+
+int main() {
+	int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+    return 0;
+}
