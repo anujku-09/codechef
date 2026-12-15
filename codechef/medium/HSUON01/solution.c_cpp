@@ -1,0 +1,24 @@
+vector<int> findNextGreaterElement(vector<int>& subsetNumbers, vector<int>& fullNumbers) {
+    unordered_map<int, int> nextGreater;
+    stack<int> st;
+
+    for (int num : fullNumbers) {
+        while (!st.empty() && num > st.top()) {
+            nextGreater[st.top()] = num;
+            st.pop();
+        }
+        st.push(num);
+    }
+
+    vector<int> ans;
+    ans.reserve(subsetNumbers.size());
+    for (int x : subsetNumbers) {
+        if (nextGreater.count(x)) {
+            ans.push_back(nextGreater[x]);
+        } else {
+            ans.push_back(-1);
+        }
+    }
+
+    return ans;
+}
